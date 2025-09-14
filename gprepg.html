@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPrepG - Advanced GATE CSE Preparation Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            overflow-x: hidden;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #2d3748;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: #2d3748;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 50%, #e2e8f0 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23667eea' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: movePattern 20s linear infinite;
+        }
+
+        @keyframes movePattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #718096;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .play-icon::before {
+            content: '▶';
+            margin-right: 0.5rem;
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 6rem 0;
+            background: #ffffff;
+        }
+
+        .courses-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #718096;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #f1f5f9;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+            border-color: #e2e8f0;
+        }
+
+        .course-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .course-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+        }
+
+        .course-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .course-features li {
+            padding: 0.5rem 0;
+            color: #4a5568;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .course-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .price-amount {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        /* Rankers Section */
+        .rankers {
+            padding: 6rem 0;
+            background: #f8fafc;
+        }
+
+        .rankers-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .rankers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .ranker-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .ranker-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .ranker-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .ranker-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+        }
+
+        .ranker-rank {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .ranker-college {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .mentorship-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            padding: 6rem 0;
+            background: #ffffff;
+        }
+
+        .reviews-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .review-card {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 0 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            text-align: center;
+            border: 1px solid #f1f5f9;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: #4a5568;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .review-author {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        /* Footer Section */
+        .footer {
+            padding: 4rem 0;
+            background: #f7fafc;
+            color: #2d3748;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .footer-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .footer-subtitle {
+            font-size: 1.2rem;
+            color: #718096;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: #4a5568;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #718096;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            border-color: transparent;
+        }
+
+        .instructor-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .instructor-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .instructor-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+        }
+
+        .instructor-title {
+            color: #718096;
+            margin-bottom: 0.5rem;
+        }
+
+        .instructor-credentials {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .course-card {
+                padding: 2rem;
+            }
+
+            .rankers-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .footer-content h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .course-card {
+                padding: 1.5rem;
+            }
+
+            .rankers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #667eea;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">G</div>
+                <div class="logo-text">GPrepG</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#rankers">Rankers</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Advanced <span class="highlight">GATE CSE</span><br>PYQs Course & Mentorship</h1>
+                <p class="hero-subtitle">Don't just solve the questions, Go deep into it</p>
+                <a href="#courses" class="download-btn">
+                    <span class="play-icon"></span>
+                    Download App
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+        <div class="courses-container">
+            <div class="section-header">
+                <h2 class="section-title">Courses</h2>
+                <p class="section-subtitle">Choose the perfect course for your GATE preparation journey</p>
+            </div>
+            
+            <div class="courses-grid">
+                <!-- Advanced GATE CSE PYQs Course -->
+                <div class="course-card">
+                    <div class="course-icon">🎓</div>
+                    <h3 class="course-title">Advanced GATE CSE PYQs Course</h3>
+                    <ul class="course-features">
+                        <li>PYQs videos of all 10 technical subjects - TOC, CD, C programming, DS, Algorithms, DBMS, OS, COA, CN and DLD</li>
+                        <li>95%+ of all relevant PYQs covered (1984-2024)</li>
+                        <li>In-depth knowledge of concepts with intuition behind them</li>
+                        <li>Critical topics theory coverage that others fail to teach</li>
+                        <li>Learn how to tackle GATE questions effectively</li>
+                        <li>500+ hours of content</li>
+                    </ul>
+                    <div class="price-tag">
+                        <div class="price-amount">₹3300</div>
+                        <div>Validity - Till the GATE Exam</div>
+                    </div>
+                </div>
+
+                <!-- Mentorship -->
+                <div class="course-card">
+                    <div class="course-icon">👨‍🏫</div>
+                    <h3 class="course-title">Mentorship</h3>
+                    <ul class="course-features">
+                        <li>Live doubt support system (Every Sunday for 2-3 hours)</li>
+                        <li>Active doubt support group</li>
+                        <li>Personalized Schedule and Strategy</li>
+                        <li>Personal communication through WhatsApp and one-to-one call support (whenever required)</li>
+                    </ul>
+                    <div class="price-tag">
+                        <div class="price-amount">₹3300</div>
+                        <div>Validity - Till the GATE Exam</div>
+                    </div>
+                </div>
+
+                <!-- Subject-wise PYQs Course -->
+                <div class="course-card">
+                    <div class="course-icon">📚</div>
+                    <h3 class="course-title">Subject-wise PYQs Course</h3>
+                    <ul class="course-features">
+                        <li>Individual Subject-wise PYQs course available</li>
+                        <li>TOC (50+ hrs), CD (30+ hrs)</li>
+                        <li>C programming (40+ hrs), Data Structures (40+ hrs), Algorithms (80+ hrs)</li>
+                        <li>Operating Systems (40+ hrs), DBMS (50+ hrs)</li>
+                        <li>CN (ongoing), COA (yet to be completed), DLD (yet to be completed)</li>
+                    </ul>
+                    <div class="price-tag">
+                        <div class="price-amount">₹879</div>
+                        <div>Each subject - Validity 3 months</div>
+                    </div>
+                </div>
+
+                <!-- Complete Package -->
+                <div class="course-card">
+                    <div class="course-icon">🚀</div>
+                    <h3 class="course-title">Advanced GATE CSE PYQs + Mentorship</h3>
+                    <ul class="course-features">
+                        <li>Complete Advanced GATE CSE PYQs course</li>
+                        <li>Full Mentorship program included</li>
+                        <li>Best value package for serious aspirants</li>
+                        <li>Everything you need to crack GATE CSE</li>
+                    </ul>
+                    <div class="price-tag">
+                        <div class="price-amount">₹6900</div>
+                        <div>Validity - 1 year + Till GATE Exam</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rankers Section -->
+    <section class="rankers" id="rankers">
+        <div class="rankers-container">
+            <div class="section-header">
+                <h2 class="section-title">Rankers (2023 - 2024)</h2>
+                <p class="section-subtitle">Success stories from our students</p>
+            </div>
+            
+            <div class="rankers-grid">
+                <div class="ranker-card">
+                    <div class="ranker-photo">VB</div>
+                    <div class="ranker-name">Vasu Bhatt</div>
+                    <div class="ranker-rank">AIR 156</div>
+                    <div class="ranker-college">IIT Madras</div>
+                    <span class="mentorship-badge">Mentorship 2024</span>
+                </div>
+
+                <div class="ranker-card">
+                    <div class="ranker-photo">PP</div>
+                    <div class="ranker-name">Pranab Paul</div>
+                    <div class="ranker-rank">AIR 239</div>
+                    <div class="ranker-college">IIT Bombay (OBC)</div>
+                    <span class="mentorship-badge">Mentorship 2024</span>
+                </div>
+
+                <div class="ranker-card">
+                    <div class="ranker-photo">PV</div>
+                    <div class="ranker-name">Pradoom Varma</div>
+                    <div class="ranker-rank">AIR 315</div>
+                    <div class="ranker-college">IIT Guwahati</div>
+                    <span class="mentorship-badge">Mentorship 2024</span>
+                </div>
+
+                <div class="ranker-card">
+                    <div class="ranker-photo">JB</div>
+                    <div class="ranker-name">Jayesh Bangar</div>
+                    <div class="ranker-rank">AIR 484</div>
+                    <div class="ranker-college">IIT Bombay (OBC)</div>
+                    <span class="mentorship-badge">Mentorship 2024</span>
+                </div>
+
+                <div class="ranker-card">
+                    <div class="ranker-photo">AK</div>
+                    <div class="ranker-name">Aman Kumar</div>
+                    <div class="ranker-rank">AIR 543</div>
+                    <div class="ranker-college">IIT Kharagpur (OBC)</div>
+                    <span class="mentorship-badge">Mentorship 2024</span>
+                </div>
+
+                <div class="ranker-card">
+                    <div class="ranker-photo">MT</div>
+                    <div class="ranker-name">Mansi Tomar</div>
+                    <div class="ranker-rank">AIR 509</div>
+                    <div class="ranker-college">IISc M.Tech AI</div>
+                    <span class="mentorship-badge">Mentorship + PYQs 2024</span>
+                </div>
+
+                <div class="ranker-card">
+                    <div class="ranker-photo">HM</div>
+                    <div class="ranker-name">Harsh Modi</div>
+                    <div class="ranker-rank">AIR 810</div>
+                    <div class="ranker-college">IIT Guwahati (OBC)</div>
+                    <span class="mentorship-badge">Mentorship 2024</span>
+                </div>
+
+                <div class="ranker-card">
+                    <div class="ranker-photo">AG</div>
+                    <div class="ranker-name">Abhishek Gupta</div>
+                    <div class="ranker-rank">AIR 922</div>
+                    <div class="ranker-college">IIT Delhi (OBC)</div>
+                    <span class="mentorship-badge">Mentorship + PYQs 2024</span>
+                </div>
+
+                <div class="ranker-card">
+                    <div class="ranker-photo">RR</div>
+                    <div class="ranker-name">Rajashekhar Rakshit</div>
+                    <div class="ranker-rank">IIT Madras MS</div>
+                    <div class="ranker-college">Interview Selected</div>
+                    <span class="mentorship-badge">Mentorship + PYQs 2024</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="reviews-container">
+            <div class="section-header">
+                <h2 class="section-title">Reviews on Advanced GATE CSE PYQs Course</h2>
+            </div>
+            
+            <div class="review-card">
+                <p class="review-text">"The course content is exceptional and the mentorship program really helped me understand complex concepts. The way previous year questions are explained with deep insights made all the difference in my preparation."</p>
+                <p class="review-author">- GATE 2024 Ranker</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer/Contact Section -->
+    <section class="footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-content">
+                <h2>Get Started Today</h2>
+                <p class="footer-subtitle">Begin your journey to GATE success with India's top-rated preparation platform</p>
+                
+                <div class="contact-info">
+                    <span>📧</span>
+                    <span>enquiry.gprepg@gmail.com</span>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" class="social-link">📱</a>
+                    <a href="#" class="social-link">💬</a>
+                    <a href="#" class="social-link">🔗</a>
+                </div>
+            </div>
+            
+            <div class="instructor-card">
+                <div class="instructor-photo">VB</div>
+                <div class="instructor-name">Vishal Burnwal</div>
+                <div class="instructor-title">Founder & Mentor</div>
+                <div class="instructor-credentials">IIT Bombay Alumnus | AIR 45 (GATE CSE 2018)</div>
+            </div>  
+        </div>
+    </section>
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+
+        // Scroll Animation
+        const animateOnScroll = document.querySelectorAll('.animate-on-scroll');
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-on-scroll');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        animateOnScroll.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Navbar Background Change on Scroll
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

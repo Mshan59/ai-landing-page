@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Landing Page</title>
+  <!-- custom css file -->
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- tailwind Css -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+
+  <!-- tailwind js -->
+  <script src="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.js"></script>
+
+  <!-- font-awesome-cdn -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+
+<body>
+  <!-- header- section with navbar -->
+  <header class="header">
+    <section class="header-section bg-gradient-radial text-white w-full flex px-4">
+      <div class="w-full">
+        <!-- navbar section -->
+        <nav class="flex justify-around items-center py-4">
+          <div class="text-2xl font-bold">
+            <img src="assets/logo.png" class="h-8 w-30" alt="AI Landing Logo" />
+          </div>
+          <div class="nav-itemss">
+            <ul class="flex space-x-6">
+              <li><a href="#">Home</a></li>
+              <li><a href="#">Company</a></li>
+              <li><a href="#">Services</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Blog</a></li>
+            </ul>
+
+            <div class="search">
+              <i class="fa fa-search" id="searchIcon"></i>
+              <input type="text" placeholder="Search..." />
+              <button class="bg-blue-500 text-white px-3 py-1 rounded-xl">
+                Go
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </section>
+    <div class="hero-section">
+      <div class="left-col">
+        <h1 class="text-5xl font-bold">
+          Revolutionizing Artificial Intelligence (AI) with Transparency
+        </h1>
+        <p class="mt-4">
+          With the current trends in technology and the growing incorporation
+          of Artificial Intelligence and Machine Learning
+        </p>
+        <div class="flex heading space-x-8">
+          <button class="mt-6 bg-white text-black font-bold px-4 py-2">
+            More Detail
+          </button>
+          <button class="mt-6 bg-blue-500 text-white px-4 py-2">
+            Get Started
+          </button>
+        </div>
+      </div>
+      <div class="right-col">
+        <div class="social-icon-container">
+          <i class="fab fa-facebook-f social-icon"></i>
+          <!-- <i class="fab fa-instagram social-icon"></i> -->
+          <i class="fab fa-pinterest social-icon"></i>
+          <i class="fab fa-twitter social-icon"></i>
+          <i class="fab fa-dribbble social-icon"></i>
+          <!-- <i class="fab fa-linkedin-in social-icon"></i> -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!--technology section   -->
+  <section>
+    <div class="technology-section px-32">
+      <div class="tech-left-col">
+        <h6 class="text-3xl font-bold mt-4 mb-4 text-sm">Technologies</h6>
+        <h3 class="text-4xl font-bold line-height mb-12">
+          Any enough advanced technology is unclear from magic
+        </h3>
+        <p class="text-sm tech-info">
+          Must explain to you how all this mistaken idea of pleasure and
+          praising pain was born and will give you a complete account of the
+          system, and expound the actual teachings.
+        </p>
+        <!-- list -->
+        <ul class="mt-8 space-y-2">
+          <li class="icon">
+            <i class="fa-solid fa-check"></i> Idea of denouncing pleasure &
+            praising
+          </li>
+          <li class="icon">
+            <i class="fa-solid fa-check"></i> Ever undertakes laborious
+            physical
+          </li>
+          <li class="icon">
+            <i class="fa-solid fa-check"></i> Avoids a pain that produces no
+            resultant
+          </li>
+        </ul>
+      </div>
+      <div class="tech-right-col">
+        <div class="tech-cards">
+          <div class="card px-6 py-8 rounded-lg">
+            <img src="assets/image 1.png" alt="AI Image" class="h-16 w-16 mb-4" />
+            <h4 class="text-xl font-bold mb-2">Video Vision</h4>
+            <p class="text-sm">
+              Simple easy distinguish when our power right.
+            </p>
+          </div>
+          <div class="card px-6 py-8 rounded-lg">
+            <img src="assets/image 2.png" alt="AI Image" class="h-16 w-16 mb-4" />
+            <h4 class="text-xl font-bold mb-2">Computer Version</h4>
+            <p class="text-sm">
+              Claims duty the obligations of business it will occur.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bbtn px-32 my-12">
+      <button class="text-white px-6 py-3 rounded-full">More Services</button>
+    </div>
+  </section>
+
+  <!-- about section -->
+  <section>
+    <div class="about-section px-32 flex my-6">
+      <div class="tech-left-col">
+        <img src="./assets/about-img.png" alt="" />
+      </div>
+      <div class="tech-right-col about-right-col px-12">
+        <h6 class="font-bold mt-4 mb-4 text-sm">About Company</h6>
+        <h3 class="text-3xl font-bold line-height mb-6">
+          Mission is to bring force of simulated intelligence to business
+        </h3>
+        <p class="text-xsm mb-4">
+          To take a trivial example, which of us ever undertakes laborious
+          physical exercise, except to obtain some advantage from it but right
+          to find fault with a man who chooses enjoy.for your business work.
+        </p>
+        <p class="text-xsm">
+          Which of us ever undertakes laborious physical exercise, except to
+          obtain advantage from it who do not know how to pursue pleasure.
+        </p>
+
+        <div class="about-btn mt-8">
+          <button class="text-white px-6 py-3 bg-blue-500 rounded-full">
+            More About
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Success of company -->
+  <section class="py-16 px-16">
+    <div
+      class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 text-center gap-6 px-32 border-t border-gray-300 pt-8">
+      <div class="flex space-x-2 text-center items-center justify-center">
+        <h2 class="text-4xl font-bold text-blue-900">2.5k</h2>
+        <p class="text-gray-600 text-sm text-left">Completed <br />Work</p>
+      </div>
+
+      <div class="flex space-x-2 text-center items-center justify-center">
+        <h2 class="text-4xl font-bold text-blue-900">1.7k</h2>
+        <p class="text-gray-600 text-sm text-left flex">
+          Business <br />
+          Covered
+        </p>
+      </div>
+
+      <div class="flex space-x-2 text-center items-center justify-center">
+        <h2 class="text-4xl font-bold text-blue-900">375</h2>
+        <p class="text-gray-600 text-sm text-left flex">
+          Expert <br />
+          Scientists
+        </p>
+      </div>
+
+      <div class="flex space-x-2 text-center items-center justify-center">
+        <h2 class="text-4xl font-bold text-blue-900">3.5m</h2>
+        <p class="text-gray-600 text-sm text-left flex">
+          Happy <br />
+          Customers
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- successfull projects -->
+  <section class="p-32 bg-gray-100">
+    <div class="success-projects">
+      <!-- Heading -->
+      <h3 class="text-center font-bold uppercase mb-4 text-[#002A7D] text-[18px]">
+        Case Studies
+      </h3>
+      <h3 class="text-center font-bold text-4xl mb-12">
+        Our successful project
+      </h3>
+      <!-- Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+          <div class="img-section">
+            <img src="./assets/Figure-1.png" alt="Data Scientist Code" class="w-full h-56 object-cover rounded-lg" />
+
+            <div class="icon">
+              <img src="./assets/icon-1.png" class="w-8 h-8" alt="" />
+            </div>
+          </div>
+
+          <div class="p-6 text-center">
+            <h4 class="font-bold text-lg mb-2">Artificial Intelligence</h4>
+            <p class="text-gray-600 text-sm mb-4">
+              Lorem ipsum amet, consectetur adipiscing elit, sed do eiusmod
+              tempor incididunt labore et dolore magna aliqua.
+            </p>
+            <button
+              class="bg-gradient-to-b from-blue-600 to-blue-800 text-white py-2 px-5 rounded-full text-sm font-semibold">
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+          <div class="img-section relative">
+            <img src="./assets/Figure-2.png" alt="Data Scientist Code" class="w-full h-56 object-cover rounded-lg" />
+
+            <!-- Fix position -->
+            <div class="icon">
+              <img src="./assets/icon-2.png" class="w-8 h-8" alt="" />
+            </div>
+          </div>
+          <div class="p-6 text-center">
+            <h4 class="font-bold text-lg mb-2">Rebot Technology View</h4>
+            <p class="text-gray-600 text-sm mb-4">
+              Lorem ipsum amet, consectetur adipiscing elit, sed do eiusmod
+              tempor incididunt labore et dolore magna aliqua.
+            </p>
+            <button
+              class="bg-gradient-to-b from-blue-600 to-blue-800 text-white py-2 px-5 rounded-full text-sm font-semibold">
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+          <div class="img-section relative">
+            <img src="./assets/project-6.jpg.png" alt="Data Scientist Code"
+              class="w-full h-56 object-cover rounded-lg" />
+            <div class="icon">
+              <img src="./assets/icon-3.png" class="w-8 h-8" alt="" />
+            </div>
+          </div>
+
+          <div class="p-6 text-center">
+            <h4 class="font-bold text-lg mb-2">Data Scientist Code</h4>
+            <p class="text-gray-600 text-sm mb-4">
+              Lorem ipsum amet, consectetur adipiscing elit, sed do eiusmod
+              tempor incididunt labore et dolore magna aliqua.
+            </p>
+            <button
+              class="bg-gradient-to-b from-blue-600 to-blue-800 text-white py-2 px-5 rounded-full text-sm font-semibold">
+              Read More
+            </button>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+          <div class="img-section relative">
+            <img src="https://picsum.photos/400/250?random=4" alt="Machine Learning"
+              class="w-full h-56 object-cover rounded-lg" />
+            <div class="icon">
+              <img src="./assets/icon-1.png" class="w-8 h-8" alt="" />
+            </div>
+          </div>
+          <div class="p-6 text-center">
+            <h4 class="font-bold text-lg mb-2">Machine Learning</h4>
+            <p class="text-gray-600 text-sm mb-4">
+              Powerful machine learning algorithms to automate data insights
+              and predictions.
+            </p>
+            <button
+              class="bg-gradient-to-b from-blue-600 to-blue-800 text-white py-2 px-5 rounded-full text-sm font-semibold">
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+          <div class="img-section relative">
+            <img src="https://picsum.photos/400/250?random=5" alt="Cloud Computing"
+              class="w-full h-56 object-cover rounded-lg" />
+            <div class="icon">
+              <img src="./assets/icon-2.png" class="w-8 h-8" alt="" />
+            </div>
+          </div>
+          <div class="p-6 text-center">
+            <h4 class="font-bold text-lg mb-2">Cloud Computing</h4>
+            <p class="text-gray-600 text-sm mb-4">
+              Scalable and secure cloud infrastructure to power modern
+              applications.
+            </p>
+            <button
+              class="bg-gradient-to-b from-blue-600 to-blue-800 text-white py-2 px-5 rounded-full text-sm font-semibold">
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+          <div class="img-section relative">
+            <img src="https://picsum.photos/400/250?random=6" alt="Cybersecurity"
+              class="w-full h-56 object-cover rounded-lg" />
+            <div class="icon">
+              <img src="./assets/icon-3.png" class="w-8 h-8" alt="" />
+            </div>
+          </div>
+          <div class="p-6 text-center">
+            <h4 class="font-bold text-lg mb-2">Cybersecurity</h4>
+            <p class="text-gray-600 text-sm mb-4">
+              Protecting systems and networks from evolving cyber threats with
+              smart solutions.
+            </p>
+            <button
+              class="bg-gradient-to-b from-blue-600 to-blue-800 text-white py-2 px-5 rounded-full text-sm font-semibold">
+              Read More
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel mt-12 flex justify-center align-items-center">
+      <div class="dot">
+        <span class="active"></span>
+        <span class=""></span>
+        <span class=""></span>
+        <span class=""></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- team section -->
+  <section class="bg-white px-8 md:px-32 py-16">
+    <div class="team-section text-center">
+      <!-- Heading -->
+      <h3 class="text-sm uppercase font-bold text-gray-500 tracking-wide">
+        Team Members
+      </h3>
+      <h1 class="text-3xl md:text-4xl font-bold mt-2">
+        Our Best Team Persons
+      </h1>
+
+      <!-- Team Grid -->
+      <div class="team grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mt-12">
+        <!-- team-card-1 -->
+        <div class="team-card text-center">
+          <img src="./assets/div.member-img.png" alt="Cameron Williamson" class="mx-auto rounded-lg shadow-md" />
+          <h3 class="text-lg font-bold mt-4">Cameron Williamson</h3>
+          <p class="text-sm text-gray-600">Founder & CEO</p>
+        </div>
+        <!-- team-card-2 -->
+        <div class="team-card text-center">
+          <img src="./assets/div.member-img (1).png" alt="Jacob Jones" class="mx-auto rounded-lg shadow-md" />
+          <h3 class="text-lg font-bold mt-4">Jacob Jones</h3>
+          <p class="text-sm text-gray-600">Product Manager</p>
+        </div>
+        <!-- team-card-3 -->
+        <div class="team-card text-center">
+          <img src="./assets/div.member-img (2).png" alt="Esther Howards" class="mx-auto rounded-lg shadow-md" />
+          <h3 class="text-lg font-bold mt-4">Esther Howards</h3>
+          <p class="text-sm text-gray-600">Marketing Head</p>
+        </div>
+        <!-- team-card-4 -->
+        <div class="team-card text-center">
+          <img src="./assets/div.member-img (3).png" alt="Robert Fox" class="mx-auto rounded-lg shadow-md" />
+          <h3 class="text-lg font-bold mt-4">Robert Fox</h3>
+          <p class="text-sm text-gray-600">Team Head</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- faq section  -->
+
+  <section class="faq-section my-16">
+    <div class="faq-section-content relative">
+      <div class="faq-left-col">
+        <!-- <img src="./assets/bg-layer.png" alt="" /> -->
+      </div>
+      <div class="faq-right-col">
+        <h2 class="text-xsm font-bold mb-4 text-white my-12">CLIENT FAQ’S</h2>
+        <div class="faq-questions flex flex-row justify-between w-full mb-8">
+          <h3 class="text-2xl text-white font-bold">
+            Questions and answers for <br> common ML queries
+          </h3>
+          <button class=" py-2 px-5 w-40 h-16 rounded-full text-sm font-semibold">
+            More Answers
+          </button>
+        </div>
+        <img src="./assets/div.divider.png" alt="" />
+
+        <div class="faq-items">
+          <!-- faq-item-1 -->
+          <div class="faq-item active">
+            <div class="faq-item-header">
+              <h4>What is the difference between a Data Scientist, Data Analyst?</h4>
+              <i class="fa-solid fa-plus icon"></i>
+            </div>
+            <p>
+              These cases are perfectly simple and easy to distinguish. In a free hour, when our power choice is
+              untrammelled and when nothing prevents our being able do what we like best, every pleasure is to
+              be welcomed and every pain avoided.
+            </p>
+          </div>
+
+          <!-- faq-item-2 -->
+          <div class="faq-item">
+            <div class="faq-item-header">
+              <h4>Why focus on Data Science?</h4>
+              <i class="fa-solid fa-plus icon"></i>
+            </div>
+            <p>
+              Data Science allows businesses to extract insights from data and make
+              informed decisions...
+            </p>
+          </div>
+
+          <!-- faq-item-3 -->
+          <div class="faq-item">
+            <div class="faq-item-header">
+              <h4>Can I have multiple activities in single feature?</h4>
+              <i class="fa-solid fa-plus icon"></i>
+            </div>
+            <p>
+              Yes, multiple activities can be combined in one feature by properly
+              organizing workflows...
+            </p>
+          </div>
+        </div>
+        <!-- faq-item-4 -->
+        <div class="faq-item">
+          <div class="faq-item-header">
+            <h4>What is the difference between a Data Scientist, Data Analyst?</h4>
+            <i class="fa-solid fa-plus icon"></i>
+          </div>
+          <p>
+            Data Scientists focus on building models and algorithms to analyze complex data,
+            while Data Analysts primarily interpret existing data to provide actionable insights.
+          </p>
+        </div>
+
+        <div class="play-section">
+          <div class="play-button flex items-center space-x-16 mt-12">
+            <img src="./assets/Link.png" alt="Play Button" class="h-30 w-30" />
+            <h3 class="text-3xl font-bold" style="color: #222222;">PRODUCT MAINTENANCE
+              <br> AND SUPPORT
+            </h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- pricing section -->
+  <section class="pricing-section py-20 bg-white px-32">
+    <div class="container mx-auto text-center">
+      <!-- Heading -->
+      <h4 class="text-sm font-bold text-blue-600 uppercase tracking-wide">
+        Pricing Plan
+      </h4>
+      <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-12">
+        Our affordable pricing plans
+      </h2>
+
+      <!-- Content -->
+      <div class="flex flex-col md:flex-row justify-center items-start gap-8">
+        <!-- Left Pricing Cards -->
+        <div class="flex flex-col gap-6 w-full md:w-1/3">
+          <div class="plan-card p-6 border rounded-xl text-center cursor-pointer" data-plan="starter">
+            <h5 class="text-blue-600 font-bold uppercase">Starter Plan</h5>
+            <p class="text-2xl font-bold mt-3">$49.66</p>
+          </div>
+
+          <div class="plan-card p-6 rounded-xl text-center shadow-xl bg-blue-600 text-white cursor-pointer active"
+            data-plan="basic">
+            <h5 class="font-bold uppercase">Basic Plan</h5>
+            <p class="text-2xl font-bold mt-3">$69.66</p>
+          </div>
+
+          <div class="plan-card p-6 border rounded-xl text-center cursor-pointer" data-plan="advanced">
+            <h5 class="text-blue-600 font-bold uppercase">Advanced Plan</h5>
+            <p class="text-2xl font-bold mt-3">$99.66</p>
+          </div>
+        </div>
+
+        <!-- Right Side Plan Details - Two Column Layout -->
+        <div class="flex-1 bg-white p-8 rounded-xl shadow-lg">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8" style="height: 200px;">
+            <!-- Left Column - What's Included -->
+            <div class="text-left left-pricing">
+              <h4 class="text-lg font-bold mb-4">What's Included in Plan:</h4>
+              <ul class="space-y-3 text-gray-700 text-sm" id="plan-features">
+                <!-- Features will be populated by JavaScript -->
+              </ul>
+            </div>
+
+            <!-- Right Column - Business Approach -->
+            <div class="text-left right-pricing">
+              <h4 class="text-lg font-bold mb-4">Our Business Approach:</h4>
+              <p class="text-sm text-gray-600 mb-4" id="plan-approach">
+                Our experts follow the business strategy to grow up your business and engage more customers to your
+                door.
+              </p>
+              <ul class="space-y-3 text-gray-700 text-sm" id="plan-approach-list">
+                <!-- Approach items will be populated by JavaScript -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Purchase Button -->
+          <div class="mt-8 pr-btn">
+            <button
+              class="px-8 py-3 rounded-full bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition">
+              Purchase Now
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- feed back carosel  -->
+
+  <section id="feedback" class="relative  bg-gray-900 text-white bg-cover bg-center">
+    <div class="feed-pattern py-16">
+      <div class="feedback mx-auto text-center max-w-3xl">
+        <!-- Heading -->
+        <h2 class="text-3xl font-bold mb-4">
+          What Our <span class="text-blue-600">Clients</span> Says
+        </h2>
+        <div class="w-16 h-1 bg-blue-600 mx-auto mb-6"></div>
+        <p class="text-white text-sm mb-10 px-4">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+          dolore magna aliqua. Quis ipsum suspendisse ultrices gravida.
+        </p>
+
+        <!-- Carousel -->
+        <div class="relative overflow-hidden">
+          <div id="carousel" class="flex transition-transform duration-700 ease-in-out">
+
+            <!-- Item 1 -->
+            <div class="min-w-full px-6 text-center">
+              <img src="https://i.pravatar.cc/100?img=1"
+                class="w-20 h-20 rounded-full mx-auto mb-4 border-4 border-blue-600" alt="client1">
+              <p class="italic text-gray-200 mb-4">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua.
+              </p>
+              <h3 class="font-bold text-lg">Moris Jacker</h3>
+              <p class="text-sm text-white">Web Developer</p>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="min-w-full px-6 text-center">
+              <img src="https://i.pravatar.cc/100?img=2"
+                class="w-20 h-20 rounded-full mx-auto mb-4 border-4 border-blue-600" alt="client2">
+              <p class="italic text-gray-200 mb-4">
+                Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.
+              </p>
+              <h3 class="font-bold text-lg">Sophia Lee</h3>
+              <p class="text-sm text-white">Designer</p>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="min-w-full px-6 text-center">
+              <img src="https://i.pravatar.cc/100?img=3"
+                class="w-20 h-20 rounded-full mx-auto mb-4 border-4 border-blue-600" alt="client3">
+              <p class="italic text-gray-200 mb-4">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit.
+              </p>
+              <h3 class="font-bold text-lg">David Smith</h3>
+              <p class="text-sm text-white">Entrepreneur</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dots -->
+        <div class="flex justify-center mt-6 space-x-3">
+          <span class="dot w-3 h-3 rounded-full bg-blue-600 cursor-pointer"></span>
+          <span class="dot w-3 h-3 rounded-full bg-gray-500 cursor-pointer"></span>
+          <span class="dot w-3 h-3 rounded-full bg-gray-500 cursor-pointer"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FAQ's  section -->
+  <section class="py-16 bg-white">
+    <div class="faqs-section max-w-7xl mx-auto">
+      <!-- FAQ Heading -->
+      <div class="faaq-info text-center mb-12 ">
+        <h3 class="text-3xl font-bold mb-4">
+          Frequently Asked Questions
+        </h3>
+        <p class="text-sm text-gray-600 max-w-2xl mx-auto mb-4">
+          To take a trivial example, which of us ever undertakes laborious
+          physical exercise, except to obtain some advantage from it but right
+          to find fault with a
+        </p>
+        <span class="h-1 w-20 bg-blue-600 mx-auto block"></span>
+      </div>
+
+      <!-- FAQ Content -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center px-32">
+        <!-- Left Column (Accordion) -->
+        <div class="faaq-left-col space-y-4">
+          <!-- Item 1 -->
+          <div class="faq-item border rounded-lg p-4 bg-gray-50">
+            <button class="faq-question w-full flex justify-between items-center font-semibold">
+              What access do I have on the free plan?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <p class="faq-answer mt-2 text-gray-600 text-sm hidden">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
+            </p>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="faq-item border rounded-lg p-4 bg-gray-50">
+            <button class="faq-question w-full flex justify-between items-center font-semibold">
+              What access do I have on a free trial?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <p class="faq-answer mt-2 text-gray-600 text-sm hidden">
+              You will have full access during the trial, with no limitations.
+            </p>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="faq-item border rounded-lg p-4 bg-gray-50">
+            <button class="faq-question w-full flex justify-between items-center font-semibold">
+              Does the price go up as my team gets larger?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <p class="faq-answer mt-2 text-gray-600 text-sm hidden">
+              Yes, pricing adjusts based on the number of active team members.
+            </p>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="faq-item border rounded-lg p-4 bg-gray-50">
+            <button class="faq-question w-full flex justify-between items-center font-semibold">
+              How can I cancel my subscription?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <p class="faq-answer mt-2 text-gray-600 text-sm hidden">
+              You can cancel anytime from your account settings.
+            </p>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="faq-item border rounded-lg p-4 bg-gray-50">
+            <button class="faq-question w-full flex justify-between items-center font-semibold">
+              Can I pay via an Invoice?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <p class="faq-answer mt-2 text-gray-600 text-sm hidden">
+              Yes, we support invoice-based payments for enterprise plans.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column (Image) -->
+        <div class="faaq-right-col">
+          <img src="./assets/faq.png" alt="FAQ Illustration" class="w-full max-w-md mx-auto">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- client section -->
+
+  <section class="bg-gray-50 ">
+    <div class="client-section flex justify-center bg-gray-100 p-16 mx-16 align-items-center">
+      <div class="flex justify-between  items-center gap-16 max-w-6xl w-full px-8">
+        <img src="./assets/Link → clients-logo-11.png.png" alt="Client 1" class="h-10 object-contain" />
+        <img src="./assets/Link → clients-logo-12.png.png" alt="Client 2" class="h-10 object-contain" />
+        <img src="./assets/Link → clients-logo-13.png.png" alt="Client 3" class="h-10 object-contain" />
+        <img src="./assets/Link → clients-logo-14.png.png" alt="Client 4" class="h-10 object-contain" />
+        <img src="./assets/Link → clients-logo-15.png.png" alt="Client 5" class="h-10 object-contain" />
+      </div>
+    </div>
+  </section>
+
+
+  <!-- footer section  -->
+ <section>
+  <div class="footer">
+    <div class="footer-container">
+      <!-- Column 1 -->
+      <div class="footer-col">
+        <!-- <h2 class="logo">Bithlo</h2> -->
+         <img src="assets/logo.png" class="h-8 w-30" alt="AI Landing Logo" />
+        <p>
+          We will likely assistance organizations keep up accomplish best class positions
+          their separate enterprises & our group works happen that delights need to be disavowed.
+        </p>
+        <div class="social-icons">
+          <i class="fab fa-facebook-f" class=" border-white"></i>
+          <i class="fab fa-pinterest-p" class=" border-white"></i>
+          <i class="fab fa-dribbble" class=" border-white"></i>
+          <i class="fab fa-twitter" class=" border-white"></i>
+        </div>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="footer-col">
+        <h3 class="font-bold">Latest Work</h3>
+        <div class="latest-work">
+          <img src="./assets/Link → footer-2.jpg.png" alt="">
+          <img src="./assets/Link → footer-3.jpg.png" alt="">
+          <img src="./assets/Link → footer-5.jpg.png" alt="">
+          <img src="./assets/Link → footer-6.jpg.png" alt="">
+          <img src="./assets/List → Item → Figure.png" alt="">
+          <img src="./assets/List → Item → Figure (1).png" alt="">
+        </div>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="footer-col">
+        <h3 class="font-bold">Useful Links</h3>
+        <ul>
+          <li>Advertising & Marketing</li>
+          <li>Healthcare & Medicine</li>
+          <li>Financials & Banking</li>
+          <li>Data Warehousing</li>
+          <li>Travel & Hospitality</li>
+          <li>Media & Entertainment</li>
+        </ul>
+      </div>
+
+      <!-- Column 4 -->
+      <div class="footer-col">
+        <h3 class="font-bold">Contact Us</h3>
+        <p><strong>Office Location</strong><br>124, Queens walk 2nd cross Denmark</p>
+        <p><strong>Phone No.</strong><br>+00.888.27.240</p>
+        <p><strong>Email Address</strong><br>support@info.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
+
+</html>
